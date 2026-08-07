@@ -1,0 +1,1498 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>🏁 TREK DLUT 50KM – Running Tracker</title>
+<script>window.APP_DATA = {"metadata": {"title": "TREK DLUT 50KM \u2013 Running Tracker", "generated_at": "2026-08-06T06:59:03.333259+00:00", "year": 2026, "month": 8, "month_name": "August", "app_dir": "/home/user/output/running_tracker_firebase"}, "config": {"target_km": 36, "default_km": 3, "weekly_min": 9, "session_time": "4:45 PM"}, "members": [{"index": 0, "name": "Hai Bui", "animal": "\ud83d\udc2f", "color": "#3b82f6"}, {"index": 1, "name": "Chinh Ton", "animal": "\ud83e\udd8a", "color": "#ef4444"}, {"index": 2, "name": "Khoa Vo", "animal": "\ud83d\udc38", "color": "#22c55e"}, {"index": 3, "name": "Truong Nguyen", "animal": "\ud83d\udc3c", "color": "#a855f7"}, {"index": 4, "name": "Thien Le", "animal": "\ud83d\udc31", "color": "#eab308"}, {"index": 5, "name": "Hoang Tran", "animal": "\ud83d\udc3b", "color": "#78716c"}, {"index": 6, "name": "Tri Nguyen", "animal": "\ud83e\udd81", "color": "#f97316"}, {"index": 7, "name": "Member 8", "animal": "\ud83d\udc28", "color": "#ec4899"}, {"index": 8, "name": "Member 9", "animal": "\ud83d\udc2e", "color": "#06b6d4"}, {"index": 9, "name": "Member 10", "animal": "\ud83d\udc36", "color": "#8b5cf6"}], "schedule": [{"id": "r2026-08-03", "date": "2026-08-03", "day": "Mon", "label": "Mon 3 Aug", "num": 1}, {"id": "r2026-08-05", "date": "2026-08-05", "day": "Wed", "label": "Wed 5 Aug", "num": 2}, {"id": "r2026-08-07", "date": "2026-08-07", "day": "Fri", "label": "Fri 7 Aug", "num": 3}, {"id": "r2026-08-10", "date": "2026-08-10", "day": "Mon", "label": "Mon 10 Aug", "num": 4}, {"id": "r2026-08-12", "date": "2026-08-12", "day": "Wed", "label": "Wed 12 Aug", "num": 5}, {"id": "r2026-08-14", "date": "2026-08-14", "day": "Fri", "label": "Fri 14 Aug", "num": 6}, {"id": "r2026-08-17", "date": "2026-08-17", "day": "Mon", "label": "Mon 17 Aug", "num": 7}, {"id": "r2026-08-19", "date": "2026-08-19", "day": "Wed", "label": "Wed 19 Aug", "num": 8}, {"id": "r2026-08-21", "date": "2026-08-21", "day": "Fri", "label": "Fri 21 Aug", "num": 9}, {"id": "r2026-08-24", "date": "2026-08-24", "day": "Mon", "label": "Mon 24 Aug", "num": 10}, {"id": "r2026-08-26", "date": "2026-08-26", "day": "Wed", "label": "Wed 26 Aug", "num": 11}, {"id": "r2026-08-28", "date": "2026-08-28", "day": "Fri", "label": "Fri 28 Aug", "num": 12}, {"id": "r2026-08-31", "date": "2026-08-31", "day": "Mon", "label": "Mon 31 Aug", "num": 13}]};</script>
+<style>
+:root {
+  --artifact-background: var(--theme-background, #f4f4f5);
+  --artifact-background-light: var(--theme-background-light, #ffffff);
+  --artifact-background-subtle: var(--theme-background-subtle, #f0f0f2);
+  --artifact-border-light: var(--theme-border-light, #e4e4e7);
+  --artifact-text-primary: var(--theme-text-primary, #18181b);
+  --artifact-text-secondary: var(--theme-text-secondary, #71717a);
+  --artifact-primary-brand: var(--theme-primary-brand, #3559e6);
+  --artifact-pos: #16a34a; --artifact-posbg: #dcfce7;
+  --artifact-neg: #dc2626; --artifact-negbg: #fee2e2;
+  --artifact-warn: #d97706; --artifact-warnbg: #fef3c7;
+  --artifact-road: #4b5563; --artifact-grass: #86efac;
+  --artifact-shadow: 0 2px 12px rgba(0,0,0,.08);
+  --r: 10px;
+  font-size: 14px;
+}
+html[data-theme=dark] {
+  --artifact-pos: #4ade80; --artifact-posbg: #052e16;
+  --artifact-neg: #f87171; --artifact-negbg: #450a0a;
+  --artifact-warn: #fbbf24; --artifact-warnbg: #451a03;
+  --artifact-road: #374151; --artifact-grass: #166534;
+}
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+body { background: var(--artifact-background); color: var(--artifact-text-primary);
+       font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; min-height: 100vh; }
+button { cursor: pointer; font-family: inherit; touch-action: manipulation; -webkit-tap-highlight-color: transparent; }
+input  { font-family: inherit; }
+
+/* TOPBAR */
+.topbar { background: var(--artifact-background-light); border-bottom: 1px solid var(--artifact-border-light);
+          padding: 0 20px; height: 52px; display: flex; align-items: center;
+          justify-content: space-between; position: sticky; top: 0; z-index: 100; }
+.topbar-left { display: flex; align-items: center; gap: 10px; }
+.topbar-logo  { font-size: 20px; }
+.topbar-title { font-weight: 700; font-size: 15px; letter-spacing: -.3px; }
+.topbar-sub   { font-size: 11px; color: var(--artifact-text-secondary); margin-top: 1px; }
+.topbar-right { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+.btn { padding: 6px 14px; border-radius: 6px; border: 1px solid var(--artifact-border-light);
+       background: var(--artifact-background-subtle); color: var(--artifact-text-primary);
+       font-size: 12px; font-weight: 600; transition: .15s; }
+.btn:hover { background: var(--artifact-border-light); }
+.btn-accent { background: var(--artifact-primary-brand); color: #fff; border-color: var(--artifact-primary-brand); }
+.btn-accent:hover { opacity: .9; }
+.btn-sm { padding: 4px 10px; font-size: 11px; }
+.btn-danger { background: var(--artifact-negbg); color: var(--artifact-neg); border-color: var(--artifact-neg); }
+
+/* TABS */
+.tabs { display: flex; border-bottom: 1px solid var(--artifact-border-light);
+        background: var(--artifact-background-light); padding: 0 20px; }
+.tab { padding: 10px 18px; font-size: 13px; font-weight: 600; border: none; background: none;
+       color: var(--artifact-text-secondary); cursor: pointer; border-bottom: 2px solid transparent;
+       margin-bottom: -1px; transition: .15s; }
+.tab.active { color: var(--artifact-primary-brand); border-bottom-color: var(--artifact-primary-brand); }
+
+/* MAIN */
+.main { max-width: 1100px; margin: 0 auto; padding: 20px; }
+
+/* KPIS */
+.kpi-row { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+           gap: 10px; margin-bottom: 20px; }
+.kpi { background: var(--artifact-background-light); border: 1px solid var(--artifact-border-light);
+       border-radius: var(--r); padding: 14px 16px; }
+.kpi-val   { font-size: 24px; font-weight: 800; letter-spacing: -1px; }
+.kpi-label { font-size: 11px; color: var(--artifact-text-secondary); margin-top: 2px;
+             text-transform: uppercase; letter-spacing: .05em; }
+.kpi-icon  { font-size: 18px; margin-bottom: 4px; }
+
+/* RACE SECTION */
+.race-section { background: var(--artifact-background-light); border: 1px solid var(--artifact-border-light);
+                border-radius: var(--r); overflow: hidden; margin-bottom: 20px; }
+.race-header  { padding: 16px 20px; border-bottom: 1px solid var(--artifact-border-light);
+                display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 8px; }
+.race-title   { font-size: 16px; font-weight: 800; display: flex; align-items: center; gap: 8px; }
+.race-meta    { display: flex; gap: 10px; align-items: center; flex-wrap: wrap; }
+.race-badge   { padding: 4px 12px; border-radius: 20px; font-size: 11px; font-weight: 700;
+                background: var(--artifact-warnbg); color: var(--artifact-warn); }
+.race-badge.green { background: var(--artifact-posbg); color: var(--artifact-pos); }
+.race-track   { padding: 16px 20px; display: flex; flex-direction: column; gap: 0; }
+.race-milestones { display: flex; position: relative; margin-bottom: 6px;
+                   padding-left: 180px; padding-right: 64px; height: 20px; }
+.milestone { position: absolute; transform: translateX(-50%); text-align: center;
+             font-size: 10px; font-weight: 700; color: var(--artifact-text-secondary); }
+.milestone::before { content: ''; position: absolute; top: -4px; left: 50%;
+                     width: 1px; height: 4px; background: var(--artifact-border-light); }
+
+/* RACER ROW */
+.racer-row  { display: flex; align-items: center; gap: 8px; padding-top: 34px; margin-bottom: 2px; }
+.racer-info { width: 172px; flex-shrink: 0; display: flex; align-items: center; gap: 8px; }
+
+
+/* ── ANIMAL PICKER ───────────────────────────── */
+.animal-pick-btn {
+  font-size: 22px; background: none; border: 2px solid transparent;
+  border-radius: 8px; cursor: pointer; padding: 2px 5px; transition: border .15s, transform .15s;
+  line-height: 1;
+}
+.animal-pick-btn:hover { border-color: var(--accent); transform: scale(1.15); }
+.animal-picker-overlay {
+  position: fixed; inset: 0; z-index: 99999; background: rgba(0,0,0,.55);
+  display: flex; align-items: center; justify-content: center;
+}
+.animal-picker-overlay.hidden { display: none; }
+.animal-picker-box {
+  background: var(--artifact-background-light, #f6f6f6); border-radius: 14px; padding: 18px 20px;
+  box-shadow: 0 8px 40px rgba(0,0,0,.40); min-width: 300px; max-width: 380px;
+  border: 1px solid var(--artifact-border-light, #e5e5e5);
+}
+.ap-title { font-weight: 700; font-size: 14px; margin-bottom: 12px; color: var(--text); }
+.ap-grid {
+  display: grid; grid-template-columns: repeat(8, 1fr); gap: 6px; margin-bottom: 14px;
+}
+.ap-cell {
+  font-size: 22px; text-align: center; cursor: pointer; padding: 4px;
+  border-radius: 8px; border: 2px solid transparent; transition: all .12s;
+  user-select: none;
+}
+.ap-cell:hover  { background: var(--row-hover, #f0f4ff); border-color: var(--accent); transform: scale(1.2); }
+.ap-cell.chosen { background: var(--accent-light, #dce7ff); border-color: var(--accent); }
+.ap-close { font-size: 12px; color: var(--text-muted); cursor: pointer; text-align: right; }
+.ap-close:hover { text-decoration: underline; }
+
+/* AVATAR: body = animal emoji, face = photo overlay */
+.avatar-wrap { position: relative; cursor: pointer; flex-shrink: 0; }
+.avatar {
+  width: 40px; height: 40px; border-radius: 50%;
+  border: 2px solid var(--artifact-border-light);
+  background: var(--artifact-background-subtle);
+  position: relative; overflow: hidden;
+  transition: transform .2s;
+}
+.avatar:hover { transform: scale(1.08); }
+.avatar::after {
+  content: '';
+  position: absolute;
+  top: 50%; left: 0; right: 0;
+  height: 1px;
+  background: rgba(255,255,255,0.25);
+  pointer-events: none;
+}
+.avatar[title]:hover::before {
+  content: attr(data-hint);
+  position: absolute; bottom: -20px; left: 50%;
+  transform: translateX(-50%);
+  font-size: 9px; white-space: nowrap;
+  background: rgba(0,0,0,.7); color: #fff;
+  padding: 2px 5px; border-radius: 4px;
+  pointer-events: none; z-index: 10;
+}
+.av-body {
+  position: absolute;
+  bottom: -3px; left: 50%;
+  transform: translateX(-50%);
+  font-size: 28px; line-height: 1;
+  user-select: none;
+}
+.av-face {
+  position: absolute;
+  top: 2px; left: 50%;
+  transform: translateX(-50%);
+  width: 24px; height: 24px;
+  border-radius: 50%; object-fit: cover;
+  border: 2px solid var(--artifact-background-light);
+  z-index: 2;
+}
+
+.racer-name { font-size: 12px; font-weight: 700; color: var(--artifact-text-primary);
+              white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 110px; }
+.racer-km   { font-size: 10px; color: var(--artifact-text-secondary); }
+
+/* LONG TERM */
+.lt-info  { font-size: 9px; color: var(--artifact-primary-brand); margin-top: 2px; white-space: nowrap;
+            overflow: hidden; text-overflow: ellipsis; max-width: 110px; }
+.lt-pbar  { height: 3px; background: var(--artifact-border-light); border-radius: 2px; margin-top: 2px;
+            overflow: hidden; max-width: 100px; }
+.lt-pfill { height: 100%; background: var(--artifact-primary-brand); border-radius: 2px; transition: width .6s; }
+
+.road-wrap  { flex: 1; position: relative; padding-right: 64px; }
+.road       { height: 46px; background: var(--artifact-road); border-radius: 6px;
+              position: relative; overflow: visible; }
+.road-line  { position: absolute; top: 50%; left: 0; right: 0;
+              border-top: 2px dashed rgba(255,255,255,.2); pointer-events: none; }
+.road-shoulder { position: absolute; left: 0; right: 0; height: 4px; background: var(--artifact-grass); }
+.road-shoulder.top    { top: -4px; border-radius: 3px 3px 0 0; }
+.road-shoulder.bottom { bottom: -4px; border-radius: 0 0 3px 3px; }
+.road-progress { position: absolute; left: 0; top: 0; height: 100%; border-radius: 6px;
+                 opacity: .25; transition: width 1s ease; }
+.racer-sprite { position: absolute; top: 50%; transform: translate(-50%, -50%);
+                transition: left 1s cubic-bezier(.34,1.56,.64,1);
+                display: flex; flex-direction: column; align-items: center; gap: 1px; z-index: 10; }
+
+/* THOUGHT BUBBLE */
+.thought-bubble {
+  position: absolute;
+  bottom: calc(100% + 10px);
+  left: 50%;
+  transform: translateX(-50%);
+  background: var(--artifact-background-light);
+  border: 1.5px solid var(--artifact-border-light);
+  border-radius: 10px;
+  padding: 4px 9px;
+  font-size: 9px;
+  font-weight: 600;
+  white-space: nowrap;
+  color: var(--artifact-text-primary);
+  box-shadow: 0 3px 10px rgba(0,0,0,.1);
+  z-index: 30;
+  pointer-events: none;
+  animation: float-thought 3s ease-in-out infinite;
+}
+.thought-bubble::after {
+  content: '';
+  position: absolute; top: 100%; left: 50%; transform: translateX(-50%);
+  width: 0; height: 0;
+  border: 5px solid transparent;
+  border-top-color: var(--artifact-background-light);
+  margin-top: -1px; z-index: 2;
+}
+.thought-bubble::before {
+  content: '';
+  position: absolute; top: 100%; left: 50%; transform: translateX(-50%);
+  width: 0; height: 0;
+  border: 6px solid transparent;
+  border-top-color: var(--artifact-border-light);
+  z-index: 1;
+}
+@keyframes float-thought {
+  0%, 100% { transform: translateX(-50%) translateY(0); }
+  50%       { transform: translateX(-50%) translateY(-3px); }
+}
+
+/* SPRITE */
+.sprite-body-wrap { position: relative; display: inline-flex; align-items: center; justify-content: center; }
+.sprite-body-wrap .animal { font-size: 22px; display: block; animation: run-bounce .35s infinite ease-in-out; }
+.sprite-face {
+  position: absolute; top: -3px; left: 50%; transform: translateX(-50%);
+  width: 15px; height: 15px;
+  border-radius: 50%; object-fit: cover;
+  border: 1.5px solid #fff;
+  z-index: 5;
+}
+.racer-sprite .km-tag  { font-size: 9px; font-weight: 800; background: rgba(0,0,0,.75);
+                          color: #fff; border-radius: 10px; padding: 1px 5px; white-space: nowrap; }
+.racer-sprite .speed-lines { position: absolute; right: 22px; top: 50%; transform: translateY(-50%);
+                               display: flex; flex-direction: column; gap: 3px; opacity: 0; transition: .3s; }
+.racer-sprite.leader .speed-lines { opacity: 1; }
+.speed-line   { height: 2px; background: linear-gradient(to right, transparent, rgba(255,215,0,.7)); border-radius: 1px; }
+.finish-flag  { position: absolute; right: -56px; top: 50%; transform: translateY(-50%);
+                font-size: 22px; display: flex; flex-direction: column; align-items: center; }
+.finish-label { font-size: 9px; font-weight: 800; color: var(--artifact-text-primary); }
+.status-badge { position: absolute; right: 6px; top: 50%; transform: translateY(-50%); font-size: 14px; }
+.racer-rank   { width: 20px; flex-shrink: 0; font-size: 11px; font-weight: 800;
+                color: var(--artifact-text-secondary); text-align: right; }
+
+/* ANIMATIONS */
+@keyframes run-bounce { 0%,100%{transform:translateY(0) scaleX(1);}50%{transform:translateY(-4px) scaleX(.96);} }
+@keyframes zzz        { 0%,100%{opacity:1;transform:translateY(0) scale(1);}50%{opacity:.5;transform:translateY(-4px) scale(.9);} }
+@keyframes winner-glow{ 0%,100%{filter:drop-shadow(0 0 4px gold);}50%{filter:drop-shadow(0 0 12px gold);} }
+.sleeping .animal { animation: zzz 1.2s infinite !important; }
+.winner .animal   { animation: run-bounce .22s infinite ease-in-out, winner-glow 1s infinite !important; }
+
+/* ATTENDANCE TABLE */
+/* ── CALENDAR ── */
+.cal-section { background: var(--artifact-background-light); border: 1px solid var(--artifact-border-light);
+               border-radius: var(--r); overflow: hidden; }
+.cal-header  { padding: 14px 20px; border-bottom: 1px solid var(--artifact-border-light);
+               display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 8px; }
+.cal-title   { font-size: 14px; font-weight: 700; }
+.cal-legend  { display: flex; gap: 10px; font-size: 11px; color: var(--artifact-text-secondary); align-items: center; }
+.leg-dot     { width: 10px; height: 10px; border-radius: 50%; display: inline-block; margin-right: 3px; }
+.cal-grid    { display: grid; grid-template-columns: repeat(7, 1fr); gap: 0; }
+.cal-dow     { padding: 8px 4px; text-align: center; font-size: 10px; font-weight: 800;
+               text-transform: uppercase; color: var(--artifact-text-secondary);
+               background: var(--artifact-background-subtle);
+               border-bottom: 1px solid var(--artifact-border-light); }
+.cal-dow.sun { color: #ef4444; } .cal-dow.sat { color: #3b82f6; }
+.cal-day     { min-height: 90px; border-right: 1px solid var(--artifact-border-light);
+               border-bottom: 1px solid var(--artifact-border-light);
+               padding: 6px; box-sizing: border-box; transition: background .12s; }
+.cal-day:nth-child(7n) { border-right: none; }
+.cal-day.empty    { background: var(--artifact-background-subtle); opacity: .5; }
+.cal-day.other-month { background: var(--artifact-background-subtle); }
+.cal-day.today    { outline: 2px solid var(--artifact-primary-brand); outline-offset: -2px; border-radius: 4px; }
+.cal-day.run-day  { background: var(--artifact-background-light); cursor: pointer; }
+.cal-day.run-day:hover { background: var(--artifact-background-subtle); }
+.cal-day.run-mon  { border-top: 3px solid #3b82f6; }
+.cal-day.run-wed  { border-top: 3px solid #16a34a; }
+.cal-day.run-fri  { border-top: 3px solid #f97316; }
+.cal-day-num      { font-size: 12px; font-weight: 700; color: var(--artifact-text-primary); margin-bottom: 4px; }
+.cal-day.empty .cal-day-num  { color: var(--artifact-text-secondary); font-weight: 400; }
+.cal-run-badge    { font-size: 9px; font-weight: 700; text-transform: uppercase;
+                    padding: 1px 5px; border-radius: 8px; display: inline-block; margin-bottom: 4px; }
+.cal-run-badge.mon { background: #dbeafe; color: #1d4ed8; }
+.cal-run-badge.wed { background: #dcfce7; color: #15803d; }
+.cal-run-badge.fri { background: #ffedd5; color: #c2410c; }
+html[data-theme=dark] .cal-run-badge.mon { background: #1e3a5f; color: #93c5fd; }
+html[data-theme=dark] .cal-run-badge.wed { background: #14532d; color: #86efac; }
+html[data-theme=dark] .cal-run-badge.fri { background: #431407; color: #fdba74; }
+.cal-att-icons    { display: flex; flex-wrap: wrap; gap: 2px; margin-top: 2px; }
+.cal-att-icon     { font-size: 11px; line-height: 1; position: relative; cursor: pointer; }
+.cal-att-icon:hover::after { content: attr(data-tip); position: absolute; bottom: 110%; left: 50%;
+  transform: translateX(-50%); background: #222; color: #fff; font-size: 9px;
+  white-space: nowrap; padding: 2px 5px; border-radius: 3px; z-index: 10; pointer-events: none; }
+.cal-run-label    { font-size: 9px; color: var(--artifact-text-secondary); margin-top: 3px; }
+/* ── MEMBER SUMMARY TABLE (bottom) ── */
+.sum-table-wrap   { overflow-x: auto; border-top: 1px solid var(--artifact-border-light); }
+.sum-table        { width: 100%; border-collapse: collapse; font-size: 12px; }
+.sum-table th     { padding: 8px 10px; text-align: center; font-size: 10px; font-weight: 700;
+                    text-transform: uppercase; color: var(--artifact-text-secondary);
+                    background: var(--artifact-background-subtle);
+                    border-bottom: 1px solid var(--artifact-border-light); white-space: nowrap; }
+.sum-table th.left { text-align: left; min-width: 140px; }
+.sum-table td      { padding: 7px 10px; text-align: center; border-bottom: 1px solid var(--artifact-border-light); vertical-align: middle; }
+.sum-table td.name-cell { text-align: left; font-weight: 600; font-size: 11px; white-space: nowrap; }
+.total-cell        { font-weight: 800; color: var(--artifact-primary-brand); }
+.km-total          { font-size: 11px; color: var(--artifact-pos); font-weight: 700; }
+.prog-bar-wrap     { background: var(--artifact-border-light); border-radius: 4px; height: 6px; min-width: 60px; overflow: hidden; margin: 2px auto 0; }
+.prog-bar-fill     { height: 100%; border-radius: 4px; background: var(--artifact-primary-brand); transition: width .5s; }
+/* day detail modal */
+.day-modal-header  { font-size: 15px; font-weight: 700; margin-bottom: 12px; }
+.day-member-row    { display: flex; align-items: center; gap: 10px; padding: 8px 0;
+                     border-bottom: 1px solid var(--artifact-border-light); }
+.day-member-row:last-child { border-bottom: none; }
+.day-member-name   { flex: 1; font-size: 13px; font-weight: 600; }
+.day-status-btn    { font-size: 18px; cursor: pointer; border: 2px solid transparent;
+                     border-radius: 6px; padding: 2px 6px; transition: .12s; background: none; }
+.day-status-btn:hover { border-color: var(--artifact-primary-brand); background: var(--artifact-background-subtle); }
+.day-status-btn.active { border-color: var(--artifact-primary-brand); background: #dce7ff; }
+html[data-theme=dark] .day-status-btn.active { background: #1a2a4a; }
+.day-km-input  { width: 60px; padding: 4px 6px; border: 1px solid var(--artifact-border-light);
+                 border-radius: 5px; font-size: 13px; text-align: center;
+                 background: var(--artifact-background); color: var(--artifact-text-primary); }
+.day-km-label  { font-size: 11px; color: var(--artifact-text-secondary); }
+@media(max-width:640px){
+  .cal-day { min-height: 72px; padding: 4px; }
+  .cal-day-num { font-size: 11px; }
+  .cal-att-icons { gap: 1px; }
+}
+
+/* KM MODAL */
+.overlay { display: none; position: fixed; inset: 0; background: rgba(0,0,0,.5);
+           z-index: 200; align-items: center; justify-content: center; }
+.overlay.open { display: flex; }
+.modal  { background: var(--artifact-background-light); border-radius: 12px; padding: 24px;
+          width: 320px; box-shadow: 0 20px 60px rgba(0,0,0,.3); }
+.modal h3     { font-size: 16px; font-weight: 800; margin-bottom: 16px; }
+.modal-animal { text-align: center; font-size: 40px; margin-bottom: 8px; }
+.modal-name   { text-align: center; font-weight: 700; font-size: 14px; margin-bottom: 16px;
+                color: var(--artifact-text-secondary); }
+.modal-row    { display: flex; align-items: center; gap: 10px; margin-bottom: 12px; }
+.modal-row label { font-size: 12px; font-weight: 600; width: 100px; }
+.modal-row input { flex: 1; padding: 8px 10px; border: 1px solid var(--artifact-border-light);
+                   border-radius: 6px; background: var(--artifact-background-subtle);
+                   color: var(--artifact-text-primary); font-size: 14px; }
+.modal-btns   { display: flex; gap: 8px; margin-top: 16px; }
+.modal-btns button { flex: 1; }
+
+/* MEMBER EDITOR MODAL */
+.member-modal { width: 580px; max-width: 95vw; }
+.member-editor-header {
+  display: flex; align-items: center; justify-content: space-between;
+  background: var(--artifact-background-subtle);
+  border: 1px solid var(--artifact-border-light);
+  border-radius: 8px; padding: 10px 14px; margin-bottom: 16px;
+}
+.member-editor-header label { font-size: 13px; font-weight: 700; }
+.count-adj { display: flex; align-items: center; gap: 8px; }
+.count-btn {
+  width: 28px; height: 28px; border-radius: 50%;
+  border: 1px solid var(--artifact-border-light);
+  background: var(--artifact-background-light);
+  color: var(--artifact-text-primary);
+  font-size: 16px; font-weight: 700;
+  display: flex; align-items: center; justify-content: center;
+  line-height: 1;
+}
+.count-val { font-size: 18px; font-weight: 800; min-width: 22px; text-align: center;
+             color: var(--artifact-primary-brand); }
+.member-col-hdr {
+  display: grid; grid-template-columns: 24px 1fr 78px 106px;
+  gap: 6px; padding: 0 4px 6px;
+  font-size: 10px; font-weight: 700; text-transform: uppercase;
+  color: var(--artifact-text-secondary); letter-spacing: .04em;
+}
+.member-edit-row {
+  display: grid; grid-template-columns: 24px 1fr 78px 106px;
+  gap: 6px; align-items: center; padding: 4px;
+  border-radius: 6px; transition: background .15s;
+}
+.member-edit-row.inactive { opacity: .4; }
+.member-edit-row input {
+  padding: 6px 8px; border: 1px solid var(--artifact-border-light);
+  border-radius: 6px; background: var(--artifact-background-subtle);
+  color: var(--artifact-text-primary); font-size: 12px; width: 100%;
+}
+.member-edit-rows { max-height: 340px; overflow-y: auto; }
+
+/* SETUP OVERLAY */
+.setup-overlay { display: none; position: fixed; inset: 0; background: var(--artifact-background);
+                 z-index: 300; align-items: center; justify-content: center; padding: 20px; }
+.setup-overlay.open { display: flex; }
+.setup-box    { background: var(--artifact-background-light); border: 1px solid var(--artifact-border-light);
+                border-radius: 16px; padding: 32px; max-width: 480px; width: 100%; }
+.setup-box h2 { font-size: 20px; font-weight: 800; margin-bottom: 6px; }
+.setup-box p  { color: var(--artifact-text-secondary); font-size: 13px; margin-bottom: 20px; }
+.setup-field  { margin-bottom: 14px; }
+.setup-field label { display: block; font-size: 11px; font-weight: 700;
+                     text-transform: uppercase; color: var(--artifact-text-secondary); margin-bottom: 4px; }
+.setup-field input { width: 100%; padding: 10px 12px; border: 1px solid var(--artifact-border-light);
+                     border-radius: 8px; background: var(--artifact-background-subtle);
+                     color: var(--artifact-text-primary); font-size: 13px; }
+.setup-note   { background: var(--artifact-warnbg); color: var(--artifact-warn);
+                border-radius: 8px; padding: 10px 14px; font-size: 12px; margin-bottom: 16px; }
+.setup-step   { display: flex; gap: 10px; margin-bottom: 10px; font-size: 12px; }
+.setup-num    { width: 20px; height: 20px; border-radius: 50%; background: var(--artifact-primary-brand);
+                color: #fff; display: flex; align-items: center; justify-content: center;
+                font-size: 10px; font-weight: 800; flex-shrink: 0; }
+.dark-btn { background: none; border: 1px solid var(--artifact-border-light); border-radius: 6px;
+            width: 30px; height: 30px; font-size: 14px; color: var(--artifact-text-secondary);
+            display: flex; align-items: center; justify-content: center; }
+.month-nav { display: flex; align-items: center; gap: 8px; }
+.month-nav button { width: 28px; height: 28px; border-radius: 50%;
+                    border: 1px solid var(--artifact-border-light); background: var(--artifact-background-subtle);
+                    color: var(--artifact-text-primary); font-size: 14px;
+                    display: flex; align-items: center; justify-content: center; }
+.month-label { font-size: 13px; font-weight: 700; min-width: 100px; text-align: center; }
+.no-data { padding: 40px; text-align: center; color: var(--artifact-text-secondary); font-size: 14px; }
+
+
+/* ═══════════════════════════════════════════════
+   MOBILE RESPONSIVE  (≤ 640 px)
+   ═══════════════════════════════════════════════ */
+@media (max-width: 640px) {
+  /* ── Topbar ── */
+  .topbar { padding: 0 12px; height: 52px; }
+  .topbar-sub   { display: none; }
+  .topbar-title { font-size: 13px; }
+  .topbar-right { gap: 4px; }
+  .btn    { padding: 5px 9px; font-size: 11px; }
+  .btn-sm { padding: 5px 9px; }
+  .month-label  { min-width: 72px; font-size: 12px; }
+  .month-nav button { width: 26px; height: 26px; }
+
+  /* ── Tabs → fixed bottom bar ── */
+  .tabs {
+    position: fixed; bottom: 0; left: 0; right: 0; z-index: 101;
+    border-top: 1px solid var(--artifact-border-light); border-bottom: none;
+    padding: 0 0 env(safe-area-inset-bottom,0px);
+    box-shadow: 0 -2px 12px rgba(0,0,0,.08);
+  }
+  .tab {
+    flex: 1; padding: 10px 4px 8px; font-size: 11px;
+    border-bottom: none; border-top: 2px solid transparent;
+    margin-bottom: 0; margin-top: -1px;
+  }
+  .tab.active { border-top-color: var(--artifact-primary-brand); border-bottom-color: transparent; }
+
+  /* ── Main: pad bottom for fixed tab bar ── */
+  .main { padding: 12px 10px 76px; }
+
+  /* ── KPIs: 2-column ── */
+  .kpi-row { grid-template-columns: 1fr 1fr; gap: 8px; }
+  .kpi     { padding: 10px 12px; }
+  .kpi-val { font-size: 20px; }
+
+  /* ── Race section ── */
+  .race-header  { padding: 12px 14px; gap: 6px; }
+  .race-title   { font-size: 14px; }
+  .race-badge   { font-size: 10px; padding: 3px 8px; }
+  .race-track   { padding: 8px 10px; }
+  .race-milestones { padding-left: 10px; padding-right: 44px; }
+  .milestone    { font-size: 9px; }
+
+  /* ── Racer row: info left, road full-width below ── */
+  .racer-row  { flex-wrap: wrap; padding-top: 28px; gap: 4px; }
+  .racer-rank { width: 18px; font-size: 10px; }
+  .racer-info { width: calc(100% - 26px); flex: none; }
+  .road-wrap  { width: 100%; padding-right: 40px; margin-left: 0; }
+  .racer-name { max-width: unset; font-size: 11px; }
+  .racer-km   { font-size: 10px; }
+  .lt-info    { max-width: unset; font-size: 9px; }
+  .lt-pbar    { max-width: 100%; }
+  .road       { height: 40px; }
+  .sprite-body-wrap .animal { font-size: 18px; }
+  .thought-bubble {
+    font-size: 8px; padding: 3px 6px;
+    max-width: 110px; white-space: normal;
+    text-align: center; line-height: 1.3;
+  }
+  .km-tag { font-size: 8px; padding: 1px 4px; }
+  .finish-flag { font-size: 18px; right: -46px; }
+  .finish-label { font-size: 8px; }
+
+  /* ── Attendance table ── */
+  .table-header { padding: 10px 14px; flex-wrap: wrap; gap: 4px; }
+  .table-wrap   { -webkit-overflow-scrolling: touch; }
+  th  { padding: 6px 7px; font-size: 9px; }
+  td  { padding: 5px 6px; }
+  td.name-cell { font-size: 10px; min-width: 100px; }
+  .run-cell { min-width: 34px; }
+  .status-icon { font-size: 13px; }
+  .km-val { font-size: 8px; }
+  .total-cell { font-size: 11px; }
+  .km-total   { font-size: 9px; }
+
+  /* ── KM Modal ── */
+  .overlay { align-items: flex-end; padding: 0; }
+  .modal {
+    width: 100%; border-bottom-left-radius: 0; border-bottom-right-radius: 0;
+    border-radius: 18px 18px 0 0; padding: 20px 20px calc(20px + env(safe-area-inset-bottom,0px));
+  }
+  .modal h3    { font-size: 15px; }
+  .modal-row   { gap: 8px; }
+  .modal-row label { width: 90px; font-size: 11px; }
+  .modal-row input { font-size: 16px; padding: 10px; } /* 16px prevents iOS zoom */
+  .modal-btns button { padding: 12px 8px; font-size: 13px; min-height: 44px; }
+
+  /* ── Member modal ── */
+  .member-modal { width: 100%; border-radius: 18px 18px 0 0; max-height: 90vh; overflow-y: auto; }
+  .member-editor-header { flex-wrap: wrap; gap: 6px; }
+  .member-col-hdr  { grid-template-columns: 26px 1fr 60px 86px; font-size: 9px; }
+  .member-edit-row { grid-template-columns: 26px 1fr 60px 86px; }
+  .member-edit-row input { font-size: 13px; padding: 6px; }
+  .member-edit-rows { max-height: 50vh; }
+
+  /* ── Animal picker ── */
+  .animal-picker-box { min-width: unset; width: calc(100vw - 24px); max-height: 80vh; overflow-y: auto; }
+  .ap-grid { grid-template-columns: repeat(7, 1fr); gap: 4px; }
+  .ap-cell { font-size: 20px; padding: 5px 3px; }
+
+  /* ── Setup overlay ── */
+  .setup-box { padding: 20px 16px; }
+  .setup-box h2 { font-size: 17px; }
+
+  /* ── Misc ── */
+  .dark-btn { width: 36px; height: 36px; }
+}
+
+/* ── Tablet (641–900px) ── */
+@media (min-width: 641px) and (max-width: 900px) {
+  .main { padding: 16px; }
+  .kpi-row { grid-template-columns: repeat(3, 1fr); }
+  .racer-info { width: 150px; }
+}
+
+@media print {
+  body { margin: 0; padding: .4in .6in; background: #fff; print-color-adjust: exact; -webkit-print-color-adjust: exact; }
+  .topbar, .tabs, .overlay, .setup-overlay { display: none !important; }
+  .main { max-width: 100% !important; padding: 0; }
+  .kpi-row, .kpi, .race-section, .table-section { break-inside: avoid; }
+  .kpi, .race-section, .table-section { box-shadow: none !important; border: 1px solid rgba(0,0,0,.08); }
+  button { display: none !important; }
+}
+</style>
+</head>
+<body>
+
+<!-- SETUP OVERLAY -->
+<div class="setup-overlay" id="setupOverlay">
+  <div class="setup-box">
+    <h2>🔥 Firebase Setup</h2>
+    <p>Paste your Firebase Realtime Database config to enable real-time sync for all members.</p>
+    <div class="setup-note">⚠️ Go to <strong>console.firebase.google.com</strong> → your project → Project Settings → Web App → copy config</div>
+    <div class="setup-step"><div class="setup-num">1</div><span>Create project at <strong>console.firebase.google.com</strong></span></div>
+    <div class="setup-step"><div class="setup-num">2</div><span>Build → Realtime Database → Create database (test mode)</span></div>
+    <div class="setup-step"><div class="setup-num">3</div><span>Project Settings ⚙️ → Add Web App → copy config below</span></div>
+    <div class="setup-field"><label>API Key</label><input id="cfg_apiKey" placeholder="AIzaSy..."/></div>
+    <div class="setup-field"><label>Database URL</label><input id="cfg_dbUrl" placeholder="https://your-project-default-rtdb.firebaseio.com"/></div>
+    <div class="setup-field"><label>Project ID</label><input id="cfg_projectId" placeholder="your-project-id"/></div>
+    <div style="display:flex;gap:8px;margin-top:4px;">
+      <button class="btn btn-accent" style="flex:1" type="button" onclick="saveConfig()">💾 Save &amp; Connect</button>
+      <button class="btn" style="flex:1" type="button" onclick="useLocalMode()">💻 Use Local Mode</button>
+    </div>
+  </div>
+</div>
+
+<!-- KM MODAL -->
+<div class="overlay" id="kmOverlay">
+  <div class="modal">
+    <div class="modal-animal" id="kmAnimal">🐯</div>
+    <div class="modal-name"   id="kmName">Member</div>
+    <h3>📍 Log this Run</h3>
+    <div class="modal-row">
+      <label>Distance (km)</label>
+      <input type="number" id="kmInput" min="0" max="100" step="0.1" value="3"/>
+    </div>
+    <div class="modal-btns">
+      <button class="btn btn-danger btn-sm" type="button" onclick="setStatus(0)">❌ Absent</button>
+      <button class="btn btn-sm"            type="button" onclick="closeKm()">Cancel</button>
+      <button class="btn btn-accent btn-sm" type="button" onclick="confirmKm()">✅ Present</button>
+    </div>
+  </div>
+</div>
+
+<!-- MEMBER EDIT MODAL -->
+<div class="overlay" id="memberOverlay">
+  <div class="modal member-modal">
+    <h3>👥 Team Settings</h3>
+    <!-- Count adjuster -->
+    <div class="member-editor-header">
+      <label>Active Members (shown in race &amp; table)</label>
+      <div class="count-adj">
+        <button class="count-btn" type="button" onclick="adjustCount(-1)">−</button>
+        <span class="count-val" id="countDisplay">10</span>
+        <button class="count-btn" type="button" onclick="adjustCount(1)">+</button>
+      </div>
+    </div>
+    <!-- Column headers -->
+    <div class="member-col-hdr">
+      <span>Animal</span><span>Name</span><span>LT Target km</span><span>Target Date</span>
+    </div>
+    <div class="member-edit-rows" id="memberEditRows"></div>
+    <div class="modal-btns" style="margin-top:16px">
+      <button class="btn" type="button" onclick="document.getElementById('memberOverlay').classList.remove('open')">Cancel</button>
+      <button class="btn btn-accent" type="button" onclick="saveMembers()">💾 Save</button>
+    </div>
+  </div>
+</div>
+
+<!-- TOPBAR -->
+<div class="topbar" data-glean-id="topbar">
+  <div class="topbar-left">
+    <div class="topbar-logo">🏁</div>
+    <div>
+      <div class="topbar-title" id="appTitle">TREK DLUT 50KM</div>
+      <div class="topbar-sub">Running Club Tracker</div>
+    </div>
+  </div>
+  <div class="topbar-right">
+      <div style="display:flex;align-items:center;gap:5px;font-size:11px;font-weight:600;">
+        <span id="fbStatusDot" style="width:8px;height:8px;border-radius:50%;background:#ef4444;display:inline-block;transition:background .4s;" title="Connecting..."></span>
+        <span id="fbStatusLbl" style="color:var(--artifact-text-secondary)">Connecting…</span>
+      </div>
+    <div class="month-nav">
+      <button type="button" onclick="changeMonth(-1)">◀</button>
+      <span class="month-label" id="monthLabel">—</span>
+      <button type="button" onclick="changeMonth(1)">▶</button>
+    </div>
+    <button class="btn btn-sm" type="button" id="membersBtn" onclick="openMemberEditor()">👥 Members</button>
+    <button class="btn btn-sm" type="button" onclick="resetData()">🗑 Reset</button>
+    <button class="dark-btn"   type="button" onclick="toggleDark()">🌙</button>
+  </div>
+</div>
+
+<!-- TABS -->
+<div class="tabs">
+  <button class="tab active" type="button" onclick="switchTab('race',this)">🏁 Race</button>
+  <button class="tab"        type="button" onclick="switchTab('attendance',this)">📋 Attendance</button>
+</div>
+
+<!-- MAIN -->
+<div class="main" id="app">
+  <div class="kpi-row" data-glean-id="kpi-row">
+    <div class="kpi" data-glean-id="kpi-sessions"><div class="kpi-icon">🏃</div><div class="kpi-val" id="kpiRuns">0</div><div class="kpi-label">Sessions Logged</div></div>
+    <div class="kpi" data-glean-id="kpi-km"><div class="kpi-icon">📏</div><div class="kpi-val" id="kpiKm">0 km</div><div class="kpi-label">Club Total KM</div></div>
+    <div class="kpi" data-glean-id="kpi-avg"><div class="kpi-icon">📊</div><div class="kpi-val" id="kpiAvg">0%</div><div class="kpi-label">Avg Attendance</div></div>
+    <div class="kpi" data-glean-id="kpi-top"><div class="kpi-icon">🏆</div><div class="kpi-val" id="kpiTop">–</div><div class="kpi-label">Top Runner</div></div>
+    <div class="kpi" data-glean-id="kpi-target"><div class="kpi-icon">🎯</div><div class="kpi-val" id="kpiTarget">0/10</div><div class="kpi-label">On Track (36 km)</div></div>
+  </div>
+
+  <!-- RACE TAB -->
+  <div id="tab-race" data-glean-id="race-track-section">
+    <div class="race-section">
+      <div class="race-header">
+        <div class="race-title">🏁 Monthly Race Track</div>
+        <div class="race-meta">
+          <span class="race-badge green">🎯 Short-term: 36 km / month</span>
+          <span class="race-badge">⚡ Min: 9 km / week</span>
+          <span style="font-size:11px;color:var(--artifact-text-secondary)">Click avatar to upload face photo</span>
+        </div>
+      </div>
+      <div class="race-track">
+        <div class="race-milestones" id="raceMilestones"></div>
+        <div id="raceRows"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ATTENDANCE TAB -->
+  <div id="tab-attendance" style="display:none" data-glean-id="attendance-section">
+    <div class="cal-section">
+      <div class="cal-header">
+        <div class="cal-title">🗓️ August 2026 — Attendance Calendar</div>
+        <div class="cal-legend">
+          <span><span class="leg-dot" style="background:#3b82f6"></span>Mon</span>
+          <span><span class="leg-dot" style="background:#16a34a"></span>Wed</span>
+          <span><span class="leg-dot" style="background:#f97316"></span>Fri</span>
+          <span style="font-size:10px">· Click a run day to log attendance</span>
+        </div>
+      </div>
+      <div class="cal-grid" id="calGrid"></div>
+      <div class="sum-table-wrap">
+        <table class="sum-table" id="sumTable"></table>
+      </div>
+    </div>
+    <!-- Day Detail Modal -->
+    <div class="overlay" id="dayOverlay" onclick="if(event.target===this)closeDayModal()">
+      <div class="modal" id="dayModal" style="max-width:420px;width:95vw">
+        <div class="day-modal-header" id="dayModalTitle">Run Day</div>
+        <div id="dayMemberRows"></div>
+        <div style="display:flex;gap:8px;margin-top:16px">
+          <button class="btn btn-primary" onclick="saveDayModal()" style="flex:1">💾 Save</button>
+          <button class="btn" onclick="closeDayModal()" style="flex:1">Cancel</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script type="module">
+// ── LOAD APP DATA ─────────────────────────────────────────
+if (!window.APP_DATA || window.APP_DATA.error) {
+  document.getElementById('app').innerHTML = '<div class="no-data">⚠️ Data unavailable. Please refresh.</div>';
+  throw new Error('APP_DATA missing');
+}
+const CFG      = window.APP_DATA.config;
+const SCHEDULE = window.APP_DATA.schedule;
+const MBRS     = window.APP_DATA.members;
+const META     = window.APP_DATA.metadata;
+const TARGET_KM  = CFG.target_km;
+const DEFAULT_KM = CFG.default_km;
+let ANIMALS = (()=>{
+  try { const s=localStorage.getItem('trek_animals'); if(s){ const a=JSON.parse(s); if(Array.isArray(a)&&a.length===10) return a; } } catch(e){}
+  return MBRS.map(m => m.animal);
+})();
+const LANE_CLR   = MBRS.map(m => m.color);
+document.getElementById('appTitle').textContent = META.title.split('–')[0].trim();
+
+// ── FIREBASE CONFIG ───────────────────────────────────────
+const FIREBASE_CONFIG = {
+  apiKey:            "AIzaSyDv90xPQbxhBtZ5j0exJYWcJnmI631lkr0",
+  authDomain:        "trek-dlut-50km.firebaseapp.com",
+  databaseURL:       "https://trek-dlut-50km-default-rtdb.asia-southeast1.firebasedatabase.app",
+  projectId:         "trek-dlut-50km",
+  storageBucket:     "trek-dlut-50km.firebasestorage.app",
+  messagingSenderId: "842711076233",
+  appId:             "1:842711076233:web:f8db09823a3eb6b28ca558",
+  measurementId:     "G-8C13P5H088"
+};
+
+// ── STATE ─────────────────────────────────────────────────
+let db = null;
+let att     = {};
+let kmData  = {};
+let MEMBERS = MBRS.map(m => m.name);
+let activeCount = 10;
+let ltTargets   = {};  // ltTargets[mi] = { km, date }
+let curYear  = META.year;
+let curMonth = META.month - 1;
+let RUNS = [...SCHEDULE];
+
+// ── QUOTE ENGINE ──────────────────────────────────────────
+const QUOTES = {
+  sleeping: [
+    "Zzz... did someone say run? 💤",
+    "My shoes are still in the box 📦",
+    "Running... in my dreams 🌙",
+    "Error 404: Motivation not found 😴",
+    "Loading... please wait... 🔄",
+    "I'll start Monday. Again. 📅",
+    "GPS needs a nap too 🛌",
+  ],
+  done: [
+    "36km done. Carry me home 🏆",
+    "I'm basically a car now 🏎️",
+    "Call an ambulance. NOT FOR ME 💪",
+    "Target reached. Trophies welcome 🥇",
+    "BEAST MODE: activated ✅",
+    "Too easy. Doing it again. 😤",
+  ],
+  leader: [
+    "Footsteps? Just my echo 👑",
+    "Gap is growing & so is my ego 😈",
+    "Fear me, mortals! 🔥",
+    "Sponsored by 'No Days Off' ⚡",
+    "Lapped them. Twice. Oops. 🚀",
+    "This road belongs to me 🛣️",
+  ],
+  close: [
+    "Almost there... or am I? 🤔",
+    "Pain is temporary, glory lasts 💪",
+    "36km = 36×1km. Easy math! 📐",
+    "I can smell the finish line 👃",
+    "Final boss approaching 😤",
+  ],
+  mid: [
+    "Pacing myself. Very slowly. 😅",
+    "Saving energy for the sprint 🧠",
+    "Rome wasn't built in a day 🏛️",
+    "Slow and steady... ish 🐢",
+    "My legs filed a complaint 📝",
+  ],
+  behind: [
+    "The road misses me. Probably. 🛣️",
+    "Running mentally. Does that count? 🧠",
+    "Great personality though 😅",
+    "In a very long warm-up phase 🤷",
+    "Starting soon™ ⏳",
+  ],
+  lt_urgent: [
+    "LT deadline coming! No more excuses! 🎯",
+    "PANIC RUN ACTIVATED! 😱",
+    "Clock is ticking! GO GO GO! 🕐",
+  ],
+  lt_on_track: [
+    "Long game winner right here 📈",
+    "On track for the big goal! 🎯",
+  ],
+};
+
+function getQuote(s, rank, ltTotalKm) {
+  const lt = ltTargets[s.mi];
+  const monthPct   = TARGET_KM > 0 ? s.km / TARGET_KM : 0;
+  const isDone     = s.km >= TARGET_KM;
+  const isSleeping = s.km === 0;
+  const isLeader   = rank === 0 && s.km > 0;
+  // LT urgency
+  if (lt && lt.date && lt.km > 0) {
+    const daysLeft = Math.ceil((new Date(lt.date) - new Date()) / 86400000);
+    const ltPct    = ltTotalKm / lt.km;
+    if (daysLeft <= 30 && ltPct < 0.8)
+      return QUOTES.lt_urgent[s.mi % QUOTES.lt_urgent.length];
+    if (ltPct >= 0.9 && !isDone)
+      return QUOTES.lt_on_track[s.mi % QUOTES.lt_on_track.length];
+  }
+  if (isSleeping) return QUOTES.sleeping[s.mi % QUOTES.sleeping.length];
+  if (isDone)     return QUOTES.done[s.mi % QUOTES.done.length];
+  if (isLeader)   return QUOTES.leader[s.mi % QUOTES.leader.length];
+  if (monthPct > 0.75) return QUOTES.close[s.mi % QUOTES.close.length];
+  if (monthPct > 0.25) return QUOTES.mid[s.mi % QUOTES.mid.length];
+  return QUOTES.behind[s.mi % QUOTES.behind.length];
+}
+
+// ── RUN GENERATION ────────────────────────────────────────
+function genRuns(y, m) {
+  const MONTH_NAMES = ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
+  const TARGET_DAYS = {0:'Mon', 2:'Wed', 4:'Fri'};
+  const runs = []; let n = 1;
+  const d = new Date(y, m, 1);
+  while (d.getMonth() === m) {
+    const wd = d.getDay() === 0 ? 6 : d.getDay() - 1;
+    if (wd in TARGET_DAYS) {
+      const dstr = `${y}-${String(m+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`;
+      runs.push({ id:`r${dstr}`, date:dstr, day:TARGET_DAYS[wd],
+                  label:`${TARGET_DAYS[wd]} ${d.getDate()} ${MONTH_NAMES[m]}`, num:n++ });
+    }
+    d.setDate(d.getDate() + 1);
+  }
+  RUNS = runs;
+}
+
+// ── CONNECTION STATUS ────────────────────────────────────
+function updateStatus(online) {
+  const dot = document.getElementById('fbStatusDot');
+  const lbl = document.getElementById('fbStatusLbl');
+  if (!dot) return;
+  dot.style.background = online ? '#22c55e' : '#ef4444';
+  lbl.textContent = online ? 'Live' : 'Offline';
+  dot.title = online ? '🟢 Firebase connected — real-time sync active' : '🔴 Not connected to Firebase';
+}
+
+// ── FIREBASE ─────────────────────────────────────────────
+async function initFirebase() {
+  try {
+    const { initializeApp } = await import('https://www.gstatic.com/firebasejs/10.7.0/firebase-app.js');
+    const { getDatabase, ref, onValue, set } = await import('https://www.gstatic.com/firebasejs/10.7.0/firebase-database.js');
+    const app = initializeApp(FIREBASE_CONFIG);
+    db = getDatabase(app);
+    window._fbRef = ref; window._fbSet = set;
+    const rootRef = ref(db, 'trek_dlut_50km');
+    onValue(rootRef, snap => {
+      const v = snap.val() || {};
+      att     = v.att        || {};
+      kmData  = v.km         || {};
+      if (v.members)     MEMBERS     = [...v.members];
+      if (v.ltTargets)   ltTargets   = {...v.ltTargets};
+      if (v.activeCount) activeCount = v.activeCount;
+      if (Array.isArray(v.animals) && v.animals.length) ANIMALS = [...v.animals];
+      if (v.photos) {
+        Object.entries(v.photos).forEach(([k, url]) => {
+          localStorage.setItem('trek_photo_' + k, url);
+        });
+      }
+      updateStatus(true);
+      renderAll();
+    });
+    window._fbOn = true;
+    return true;
+  } catch(e) { console.warn('Firebase init failed', e); updateStatus(false); return false; }
+}
+function loadConfig() {
+  const s = localStorage.getItem('trek_fb_cfg');
+  return s ? JSON.parse(s) : null;
+}
+window.saveConfig = function() {
+  const cfg = {
+    apiKey:      document.getElementById('cfg_apiKey').value.trim(),
+    databaseURL: document.getElementById('cfg_dbUrl').value.trim(),
+    projectId:   document.getElementById('cfg_projectId').value.trim(),
+  };
+  if (!cfg.apiKey || !cfg.databaseURL || !cfg.projectId) { alert('Please fill all fields'); return; }
+  cfg.authDomain = cfg.projectId + '.firebaseapp.com';
+  localStorage.setItem('trek_fb_cfg', JSON.stringify(cfg));
+  document.getElementById('setupOverlay').classList.remove('open');
+  location.reload();
+};
+window.useLocalMode = function() {
+  document.getElementById('setupOverlay').classList.remove('open');
+  renderAll();
+};
+async function writeData(key, val, type='att') {
+  // Always update local state immediately (optimistic UI)
+  if (type === 'att') att[key] = val; else kmData[key] = val;
+  if (db) {
+    // Write to Firebase — onValue will re-render for all OTHER users
+    window._fbSet(window._fbRef(db, `trek_dlut_50km/${type}/${key}`), val);
+    // Also render locally right away (don't wait for round-trip)
+    renderAll();
+  } else {
+    saveLocal(); renderAll();
+  }
+}
+function saveLocal() {
+  localStorage.setItem('trek_att',          JSON.stringify(att));
+  localStorage.setItem('trek_km',           JSON.stringify(kmData));
+  localStorage.setItem('trek_members',      JSON.stringify(MEMBERS));
+  localStorage.setItem('trek_lt_targets',   JSON.stringify(ltTargets));
+  localStorage.setItem('trek_active_count', String(activeCount));
+  localStorage.setItem('trek_animals',      JSON.stringify(ANIMALS));
+}
+function loadLocal() {
+  att     = JSON.parse(localStorage.getItem('trek_att')     || '{}');
+  kmData  = JSON.parse(localStorage.getItem('trek_km')      || '{}');
+  const m = localStorage.getItem('trek_members');   if (m)  MEMBERS     = JSON.parse(m);
+  const lt= localStorage.getItem('trek_lt_targets'); if (lt) ltTargets   = JSON.parse(lt);
+  const ac= localStorage.getItem('trek_active_count'); if (ac) activeCount = parseInt(ac);
+}
+
+// ── PHOTO ────────────────────────────────────────────────
+function getPhoto(mi) { return localStorage.getItem(`trek_photo_${mi}`) || null; }
+function savePhoto(mi, url) { localStorage.setItem(`trek_photo_${mi}`, url); }
+window.handleAvatarClick = function(e, mi) {
+  // Clicking avatar always opens photo upload
+  // Animal icon is changed in 👥 Members settings
+  window.uploadPhoto(mi);
+};
+window.uploadPhoto = function(mi) {
+  const input = document.createElement('input');
+  input.type = 'file'; input.accept = 'image/*';
+  input.onchange = e => {
+    const file = e.target.files[0]; if (!file) return;
+    const canvas = document.createElement('canvas');
+    canvas.width = canvas.height = 80;
+    const ctx = canvas.getContext('2d');
+    const img = new Image();
+    img.onload = async () => {
+      const size = Math.min(img.width, img.height);
+      ctx.drawImage(img, (img.width-size)/2, (img.height-size)/2, size, size, 0, 0, 80, 80);
+      const dataUrl = canvas.toDataURL('image/jpeg', .7);
+      savePhoto(mi, dataUrl);
+      if (db) {
+        // Store compressed photo in Firebase so all users see it
+        window._fbSet(window._fbRef(db, `trek_dlut_50km/photos/${mi}`), dataUrl);
+      }
+      renderAll();
+    };
+    img.src = URL.createObjectURL(file);
+  };
+  input.click();
+};
+
+// ── STATS ─────────────────────────────────────────────────
+function getMemberStats() {
+  const ac = Math.min(activeCount, MEMBERS.length);
+  return MEMBERS.slice(0, ac).map((name, mi) => {
+    let runs = 0, km = 0, total = 0;
+    RUNS.forEach(r => {
+      const k = `${r.id}_${mi}`; total++;
+      if (att[k] === 1) { runs++; km += kmData[k] ?? DEFAULT_KM; }
+    });
+    return { mi, name, runs, km: Math.round(km*10)/10, total,
+             pct: total > 0 ? Math.round(runs/total*100) : 0 };
+  });
+}
+function getMemberTotalKm(mi) {
+  let total = 0;
+  Object.keys(att).forEach(k => {
+    if (k.endsWith(`_${mi}`) && att[k] === 1)
+      total += (kmData[k] ?? DEFAULT_KM);
+  });
+  return Math.round(total * 10) / 10;
+}
+
+// ── RENDER KPIs ──────────────────────────────────────────
+function renderKPIs(stats) {
+  const totalRuns = RUNS.filter(r => stats.some(s => att[`${r.id}_${s.mi}`] === 1)).length;
+  const clubKm    = stats.reduce((a, s) => a + s.km, 0);
+  const avgPct    = stats.length ? Math.round(stats.reduce((a,s) => a+s.pct, 0) / stats.length) : 0;
+  const top       = stats.reduce((a, b) => b.km > a.km ? b : a, stats[0] || {name:'–', km:0});
+  const onTrack   = stats.filter(s => s.km >= TARGET_KM).length;
+  document.getElementById('kpiRuns').textContent   = totalRuns;
+  document.getElementById('kpiKm').textContent     = Math.round(clubKm*10)/10 + ' km';
+  document.getElementById('kpiAvg').textContent    = avgPct + '%';
+  document.getElementById('kpiTop').textContent    = top.name?.split(' ')[0] || '–';
+  document.getElementById('kpiTarget').textContent = `${onTrack}/${stats.length}`;
+  document.getElementById('membersBtn').textContent = `👥 ${stats.length} Members`;
+}
+
+// ── RENDER RACE ───────────────────────────────────────────
+function renderRace(stats) {
+  const milBox = document.getElementById('raceMilestones');
+  const rowBox = document.getElementById('raceRows');
+  milBox.innerHTML = ''; rowBox.innerHTML = '';
+  [0, 9, 18, 27, 36].forEach(km => {
+    const span = document.createElement('span');
+    span.className = 'milestone';
+    span.style.left = (km / TARGET_KM * 100) + '%';
+    span.textContent = km === 0 ? '🚩' : km === 36 ? '🏁 36km' : `${km}km`;
+    milBox.appendChild(span);
+  });
+  const sorted = [...stats].sort((a, b) => b.km - a.km);
+  sorted.forEach((s, rank) => {
+    const pct        = Math.min(s.km / TARGET_KM * 100, 100);
+    const photo      = getPhoto(s.mi);
+    const animal     = ANIMALS[s.mi % ANIMALS.length];
+    const color      = LANE_CLR[s.mi % LANE_CLR.length];
+    const isLeader   = rank === 0 && s.km > 0;
+    const isDone     = s.km >= TARGET_KM;
+    const isSleeping = s.km === 0;
+    const ltTotalKm  = getMemberTotalKm(s.mi);
+    const quote      = getQuote(s, rank, ltTotalKm);
+    const rankIcon   = rank===0&&s.km>0?'🥇':rank===1&&s.km>0?'🥈':rank===2&&s.km>0?'🥉':rank+1;
+    const lt         = ltTargets[s.mi];
+
+    // Long-term target display
+    let ltHtml = '';
+    if (lt && lt.km > 0 && lt.date) {
+      const ltPct   = Math.min(Math.round(ltTotalKm / lt.km * 100), 100);
+      const ltDate  = new Date(lt.date);
+      const ltLabel = ltDate.toLocaleDateString('en', {month:'short', year:'numeric'});
+      ltHtml = `
+        <div class="lt-info" title="Long-term: ${ltTotalKm}/${lt.km}km by ${ltLabel}">🎯 ${ltTotalKm}/${lt.km}km · ${ltLabel} (${ltPct}%)</div>
+        <div class="lt-pbar"><div class="lt-pfill" style="width:${ltPct}%"></div></div>`;
+    }
+
+    // Avatar: body = animal (bottom), face = photo (top)
+    const avatarInner = `
+      <span class="av-body">${animal}</span>
+      ${photo ? `<img class="av-face" src="${photo}" alt="${s.name}"/>` : ''}`;
+
+    // Sprite: animal body + face overlay
+    const spriteInner = `
+      <span class="animal">${animal}</span>
+      ${photo ? `<img class="sprite-face" src="${photo}" alt=""/>` : ''}`;
+
+    const row = document.createElement('div');
+    row.className = 'racer-row';
+    row.dataset.gleanId = `racer-row-${s.mi}`;
+    row.innerHTML = `
+      <div class="racer-rank">${rankIcon}</div>
+      <div class="racer-info">
+        <div class="avatar-wrap" title="Click to upload your face photo 📸" onclick="handleAvatarClick(event,${s.mi})">
+          <div class="avatar" style="border-color:${color}">${avatarInner}</div>
+        </div>
+        <div style="min-width:0;flex:1">
+          <div class="racer-name">${s.name}</div>
+          <div class="racer-km">${s.km}/${TARGET_KM} km this month</div>
+          ${ltHtml}
+        </div>
+      </div>
+      <div class="road-wrap">
+        <div class="road">
+          <div class="road-shoulder top"></div>
+          <div class="road-shoulder bottom"></div>
+          <div class="road-line"></div>
+          <div class="road-progress" style="background:${color};width:${pct}%"></div>
+          ${[9,18,27].map(km=>`<div style="position:absolute;left:${km/TARGET_KM*100}%;top:0;bottom:0;width:1px;background:rgba(255,255,255,.15);z-index:1"></div>`).join('')}
+          <div class="racer-sprite ${isLeader?'leader':''} ${isDone?'winner':''} ${isSleeping?'sleeping':''}"
+               style="left:${Math.max(pct,2)}%">
+            <div class="thought-bubble">${quote}</div>
+            <div class="speed-lines">
+              <div class="speed-line" style="width:20px"></div>
+              <div class="speed-line" style="width:14px"></div>
+              <div class="speed-line" style="width:8px"></div>
+            </div>
+            <div class="sprite-body-wrap">${spriteInner}</div>
+            <div class="km-tag">${s.km} km</div>
+          </div>
+          ${isDone?'<div class="status-badge">🎉</div>':isSleeping?'<div class="status-badge">💤</div>':''}
+          <div class="finish-flag">🏁<span class="finish-label">36</span></div>
+        </div>
+      </div>`;
+    rowBox.appendChild(row);
+  });
+}
+
+// ── RENDER TABLE ─────────────────────────────────────────
+// ── CALENDAR RENDER ────────────────────────────────────────────────────────
+function renderCalendar() {
+  const grid  = document.getElementById('calGrid');
+  const ac    = Math.min(activeCount, MEMBERS.length);
+  if (!grid) return;
+  const runMap = {};
+  RUNS.forEach(r => { runMap[r.date] = r; });
+  const year  = curYear, month = curMonth;
+  const firstDay = new Date(year, month, 1).getDay();
+  const daysInMonth = new Date(year, month+1, 0).getDate();
+  const todayStr = new Date().toISOString().slice(0,10);
+  const DOW_LABELS = ['Sun','Mon','Tue','Wed','Thu','Fri','Sat'];
+  const DAY_COLORS = { Mon:'mon', Wed:'wed', Fri:'fri' };
+  let h = '';
+  DOW_LABELS.forEach((d,i) => { h += `<div class="cal-dow ${i===0?'sun':i===6?'sat':''}">${d}</div>`; });
+  for (let i=0; i<firstDay; i++) h += `<div class="cal-day empty"><div class="cal-day-num"></div></div>`;
+  for (let d=1; d<=daysInMonth; d++) {
+    const mm=String(month+1).padStart(2,'0'), dd=String(d).padStart(2,'0');
+    const dateStr=`${year}-${mm}-${dd}`, run=runMap[dateStr];
+    const isToday=dateStr===todayStr, dow=new Date(year,month,d).getDay();
+    const isWeekend=dow===0||dow===6;
+    let cls='cal-day';
+    if(run) cls+=` run-day run-${DAY_COLORS[run.day]||''}`;
+    if(isToday) cls+=' today';
+    if(isWeekend&&!run) cls+=' other-month';
+    let inner=`<div class="cal-day-num">${d}${isToday?' 📍':''}</div>`;
+    if(run){
+      const dc=DAY_COLORS[run.day]||'';
+      inner+=`<div><span class="cal-run-badge ${dc}">Run #${run.num}</span></div>`;
+      inner+=`<div class="cal-att-icons">`;
+      for(let mi=0;mi<ac;mi++){
+        const k=`${run.id}_${mi}`,s=att[k]||0,kv=kmData[k]??DEFAULT_KM;
+        const icon=s===1?'✅':s===2?'❌':'⬜';
+        const tip=`${MEMBERS[mi]}${s===1?' ✅ '+kv+'km':s===2?' ❌':''}`;
+        inner+=`<span class="cal-att-icon" data-tip="${tip}">${icon}</span>`;
+      }
+      inner+=`</div><div class="cal-run-label">4:45 PM · tap to log</div>`;
+      h+=`<div class="${cls}" onclick="openDayModal('${run.id}')">${inner}</div>`;
+    } else {
+      h+=`<div class="${cls}">${inner}</div>`;
+    }
+  }
+  const totalCells=firstDay+daysInMonth, rem=totalCells%7;
+  if(rem>0) for(let i=0;i<7-rem;i++) h+=`<div class="cal-day empty"></div>`;
+  grid.innerHTML=h;
+  renderSummary(ac);
+  const MNAMES=['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
+  const calTitle=document.querySelector('.cal-title');
+  if(calTitle) calTitle.textContent=`🗓️ ${MNAMES[month]} ${year} — Attendance Calendar`;
+}
+
+function renderSummary(ac) {
+  const tbl=document.getElementById('sumTable'); if(!tbl) return;
+  let h=`<thead><tr><th class="left">Member</th><th>Runs</th><th>Total KM</th><th>Progress</th><th>Avg KM/Run</th></tr></thead><tbody>`;
+  for(let mi=0;mi<ac;mi++){
+    const animal=ANIMALS[mi%ANIMALS.length], photo=getPhoto(mi);
+    const av=`<span style="font-size:15px;position:relative;display:inline-block;width:20px;height:20px;vertical-align:middle"><span style="position:absolute;bottom:-2px;left:50%;transform:translateX(-50%);font-size:16px">${animal}</span>${photo?`<img style="position:absolute;top:0;left:50%;transform:translateX(-50%);width:12px;height:12px;border-radius:50%;object-fit:cover;border:1px solid var(--artifact-background-light);z-index:2" src="${photo}" alt=""/>`:''}</span>`;
+    let runs=0,km=0;
+    RUNS.forEach(r=>{const k=`${r.id}_${mi}`,s=att[k]||0,kv=kmData[k]??DEFAULT_KM;if(s===1){runs++;km+=kv;}});
+    const pct=Math.min(100,Math.round(km/TARGET_KM*100));
+    const avg=runs>0?Math.round(km/runs*10)/10:0;
+    const bc=pct>=100?'#22c55e':pct>=66?'#3b82f6':pct>=33?'#f97316':'#ef4444';
+    h+=`<tr><td class="name-cell">${av} ${MEMBERS[mi]}</td><td class="total-cell">${runs}/${RUNS.length}</td><td class="km-total">${Math.round(km*10)/10} km</td><td><div class="prog-bar-wrap"><div class="prog-bar-fill" style="width:${pct}%;background:${bc}"></div></div><div style="font-size:9px;color:var(--artifact-text-secondary);margin-top:2px">${pct}% of ${TARGET_KM}km</div></td><td style="font-size:11px">${avg>0?avg+'km':'—'}</td></tr>`;
+  }
+  tbl.innerHTML=h+'</tbody>';
+}
+
+// ── DAY MODAL ────────────────────────────────────────────────────────────────
+let dayModal_runId=null, dayModal_pending={};
+window.openDayModal=function(runId){
+  dayModal_runId=runId; dayModal_pending={};
+  const run=RUNS.find(r=>r.id===runId); if(!run) return;
+  const ac=Math.min(activeCount,MEMBERS.length);
+  document.getElementById('dayModalTitle').textContent=`🏃 Run #${run.num} · ${run.label} · 4:45 PM`;
+  let rows='';
+  for(let mi=0;mi<ac;mi++){
+    const k=`${runId}_${mi}`, s=att[k]||0, kv=kmData[k]??DEFAULT_KM;
+    const animal=ANIMALS[mi%ANIMALS.length], photo=getPhoto(mi);
+    const av=`<span style="font-size:18px;position:relative;display:inline-block;width:24px;height:24px;vertical-align:middle"><span style="position:absolute;bottom:-3px;left:50%;transform:translateX(-50%);font-size:20px">${animal}</span>${photo?`<img style="position:absolute;top:0;left:50%;transform:translateX(-50%);width:14px;height:14px;border-radius:50%;object-fit:cover;border:1.5px solid var(--artifact-background-light);z-index:2" src="${photo}" alt=""/>`:''}</span>`;
+    rows+=`<div class="day-member-row" id="dmr_${mi}">
+      <span>${av}</span>
+      <span class="day-member-name">${MEMBERS[mi]}</span>
+      <button class="day-status-btn${s===1?' active':''}" onclick="toggleDayStatus(${mi},1,'${runId}')" title="Present">✅</button>
+      <button class="day-status-btn${s===2?' active':''}" onclick="toggleDayStatus(${mi},2,'${runId}')" title="Absent">❌</button>
+      <input class="day-km-input" id="dkm_${mi}" type="number" min="0" max="50" step="0.1" value="${kv}" style="display:${s===1?'block':'none'}"/>
+      <span class="day-km-label" id="dkml_${mi}" style="display:${s===1?'inline':'none'}">km</span>
+    </div>`;
+  }
+  document.getElementById('dayMemberRows').innerHTML=rows;
+  document.getElementById('dayOverlay').style.display='flex';
+};
+
+window.toggleDayStatus=function(mi,newState,runId){
+  const k=`${runId}_${mi}`, cur=dayModal_pending[mi]?.state??att[k]??0;
+  const next=cur===newState?0:newState;
+  dayModal_pending[mi]={state:next,km:parseFloat(document.getElementById('dkm_'+mi)?.value)||DEFAULT_KM};
+  const row=document.getElementById('dmr_'+mi);
+  row.querySelectorAll('.day-status-btn').forEach((b,i)=>b.classList.toggle('active',i+1===next));
+  const ki=document.getElementById('dkm_'+mi), kl=document.getElementById('dkml_'+mi);
+  if(ki){ki.style.display=next===1?'block':'none';} if(kl){kl.style.display=next===1?'inline':'none';}
+};
+
+window.saveDayModal=function(){
+  const runId=dayModal_runId, ac=Math.min(activeCount,MEMBERS.length), updates={};
+  for(let mi=0;mi<ac;mi++){
+    const k=`${runId}_${mi}`, ki=document.getElementById('dkm_'+mi);
+    const curState=dayModal_pending[mi]?.state??att[k]??0;
+    const curKm=ki?parseFloat(ki.value)||DEFAULT_KM:(kmData[k]??DEFAULT_KM);
+    if(curState!==(att[k]||0)||curKm!==(kmData[k]??DEFAULT_KM)){
+      att[k]=curState; kmData[k]=curKm;
+      updates[`attendance/${k}/state`]=curState;
+      updates[`attendance/${k}/km`]=curKm;
+      updates[`attendance/${k}/by`]=MEMBERS[curMember]||'';
+      updates[`attendance/${k}/ts`]=Date.now();
+    }
+  }
+  if(Object.keys(updates).length&&db){
+    import('https://www.gstatic.com/firebasejs/10.7.0/firebase-database.js').then(({update,ref})=>{
+      update(ref(db),updates).catch(console.error);
+    });
+  }
+  localStorage.setItem('trek_att',JSON.stringify(att));
+  localStorage.setItem('trek_km',JSON.stringify(kmData));
+  closeDayModal(); renderAll();
+};
+
+window.closeDayModal=function(){
+  document.getElementById('dayOverlay').style.display='none';
+  dayModal_pending={};
+};
+
+function renderTable() { renderCalendar(); }
+
+function renderAll() {
+  const stats = getMemberStats();
+  renderKPIs(stats);
+  renderRace(stats);
+  renderCalendar();
+  const MNAMES = ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
+  document.getElementById('monthLabel').textContent = `${MNAMES[curMonth]} ${curYear}`;
+}
+
+// ── KM MODAL ─────────────────────────────────────────────
+let kmModal_run = null, kmModal_mi = null;
+window.openKm = function(runId, mi) {
+  kmModal_run = runId; kmModal_mi = mi;
+  document.getElementById('kmAnimal').textContent = ANIMALS[mi % ANIMALS.length];
+  document.getElementById('kmName').textContent   = MEMBERS[mi];
+  const k = `${runId}_${mi}`;
+  document.getElementById('kmInput').value = kmData[k] ?? DEFAULT_KM;
+  document.getElementById('kmOverlay').classList.add('open');
+};
+window.closeKm = function() { document.getElementById('kmOverlay').classList.remove('open'); };
+window.confirmKm = async function() {
+  const km = parseFloat(document.getElementById('kmInput').value) || DEFAULT_KM;
+  const k  = `${kmModal_run}_${kmModal_mi}`;
+  await writeData(k, 1,  'att');
+  await writeData(k, km, 'km');
+  closeKm();
+};
+window.setStatus = async function(s) {
+  const k = `${kmModal_run}_${kmModal_mi}`;
+  await writeData(k, s, 'att');
+  closeKm();
+};
+document.getElementById('kmInput').addEventListener('keydown', e => {
+  if (e.key === 'Enter') { e.preventDefault(); window.confirmKm(); }
+});
+
+// ── MEMBER EDITOR ─────────────────────────────────────────
+window.openMemberEditor = function() {
+  document.getElementById('countDisplay').textContent = activeCount;
+  const rows = document.getElementById('memberEditRows');
+  rows.innerHTML = MEMBERS.map((m, i) => {
+    const lt = ltTargets[i] || {};
+    const inactive = i >= activeCount;
+    return `<div class="member-edit-row ${inactive?'inactive':''}" id="mer_${i}">
+      <div style="display:flex;flex-direction:column;align-items:center;gap:2px;cursor:pointer" onclick="openAnimalPicker(${i})" title="🐾 Click to change animal">
+        <button type="button" class="animal-pick-btn" id="apb_${i}" style="cursor:pointer;font-size:22px;background:var(--artifact-background);border:2px solid var(--artifact-border-light);border-radius:8px;padding:4px 8px;transition:all .15s;pointer-events:none">${ANIMALS[i]}</button>
+        <span style="font-size:9px;color:var(--artifact-primary-brand);font-weight:600;letter-spacing:.03em">Change 🐾</span>
+      </div>
+      <input id="mi_${i}" value="${m}" placeholder="Member ${i+1}" type="text"/>
+      <input type="number" id="lt_km_${i}" value="${lt.km||''}" placeholder="e.g. 50" min="0" step="1"/>
+      <input type="date"   id="lt_dt_${i}" value="${lt.date||''}"/>
+    </div>`;
+  }).join('');
+  document.getElementById('memberOverlay').classList.add('open');
+};
+
+window.adjustCount = function(dir) {
+  activeCount = Math.max(1, Math.min(10, activeCount + dir));
+  document.getElementById('countDisplay').textContent = activeCount;
+  MEMBERS.forEach((_, i) => {
+    const row = document.getElementById(`mer_${i}`);
+    if (row) row.className = `member-edit-row ${i >= activeCount ? 'inactive' : ''}`;
+  });
+};
+
+window.saveMembers = async function() {
+  MEMBERS = MEMBERS.map((_, i) => {
+    const el = document.getElementById(`mi_${i}`);
+    return el ? (el.value.trim() || `Member ${i+1}`) : `Member ${i+1}`;
+  });
+  MEMBERS.forEach((_, i) => {
+    const kmEl   = document.getElementById(`lt_km_${i}`);
+    const dateEl = document.getElementById(`lt_dt_${i}`);
+    const ltKm   = kmEl   ? parseFloat(kmEl.value)   : 0;
+    const ltDate = dateEl ? dateEl.value              : '';
+    if (ltKm > 0 && ltDate) ltTargets[i] = { km: ltKm, date: ltDate };
+    else delete ltTargets[i];
+  });
+  localStorage.setItem('trek_lt_targets',   JSON.stringify(ltTargets));
+  localStorage.setItem('trek_active_count', String(activeCount));
+  if (db) {
+    await window._fbSet(window._fbRef(db, 'trek_dlut_50km/members'),     MEMBERS);
+    await window._fbSet(window._fbRef(db, 'trek_dlut_50km/ltTargets'),   ltTargets);
+    await window._fbSet(window._fbRef(db, 'trek_dlut_50km/activeCount'), activeCount);
+    await window._fbSet(window._fbRef(db, 'trek_dlut_50km/animals'), ANIMALS);
+  } else { saveLocal(); }
+  document.getElementById('memberOverlay').classList.remove('open');
+  renderAll();
+};
+
+// ── TABS ──────────────────────────────────────────────────
+window.switchTab = function(t, btn) {
+  document.querySelectorAll('.tab').forEach(el => el.classList.remove('active'));
+  btn.classList.add('active');
+  document.getElementById('tab-race').style.display       = t === 'race'       ? '' : 'none';
+  document.getElementById('tab-attendance').style.display = t === 'attendance' ? '' : 'none';
+};
+
+// ── MONTH NAV ─────────────────────────────────────────────
+window.changeMonth = function(dir) {
+  curMonth += dir;
+  if (curMonth > 11) { curMonth = 0; curYear++; }
+  if (curMonth <  0) { curMonth = 11; curYear--; }
+  genRuns(curYear, curMonth);
+  renderAll();
+};
+
+// ── MISC ─────────────────────────────────────────────────
+window.resetData = function() {
+  const code = prompt('🔒 Enter passcode to reset all data:');
+  if (code === null) return; // cancelled
+  if (code !== '1233') {
+    alert('❌ Wrong passcode. Reset cancelled.');
+    return;
+  }
+  if (!confirm('⚠️ Are you sure? This will delete ALL attendance & KM data for everyone. This cannot be undone.')) return;
+  att = {}; kmData = {};
+  if (db) {
+    window._fbSet(window._fbRef(db, 'trek_dlut_50km/att'), {});
+    window._fbSet(window._fbRef(db, 'trek_dlut_50km/km'),  {});
+  } else { saveLocal(); }
+  renderAll();
+  alert('✅ All data has been reset.');
+};
+window.toggleDark = function() {
+  const h = document.documentElement;
+  h.dataset.theme = h.dataset.theme === 'dark' ? '' : 'dark';
+  localStorage.setItem('trek_theme', h.dataset.theme);
+};
+
+// ── BOOT ─────────────────────────────────────────────────
+(async () => {
+  const th = localStorage.getItem('trek_theme');
+  if (th) document.documentElement.dataset.theme = th;
+  loadLocal();
+  renderAll(); // render immediately with local data while Firebase connects
+  const isDefault = FIREBASE_CONFIG.apiKey === 'YOUR_API_KEY';
+  if (isDefault) {
+    document.getElementById('setupOverlay').classList.add('open');
+  } else {
+    const ok = await initFirebase();
+    if (!ok) { updateStatus(false); }
+  }
+})();
+
+// ── SWIPE GESTURES (mobile month nav) ─────────────────────
+(function() {
+  let startX = 0, startY = 0;
+  document.addEventListener('touchstart', e => {
+    startX = e.touches[0].clientX;
+    startY = e.touches[0].clientY;
+  }, { passive: true });
+  document.addEventListener('touchend', e => {
+    const dx = e.changedTouches[0].clientX - startX;
+    const dy = e.changedTouches[0].clientY - startY;
+    // Only horizontal swipe on main area
+    if (Math.abs(dx) > 55 && Math.abs(dy) < 40) {
+      const overlay = document.getElementById('kmOverlay');
+      const memberOverlay = document.getElementById('memberOverlay');
+      if (!overlay.classList.contains('open') && !memberOverlay.classList.contains('open')) {
+        window.changeMonth(dx < 0 ? 1 : -1);
+      }
+    }
+  }, { passive: true });
+})();
+
+// ── CLOSE MODALS BY TAPPING BACKDROP ──────────────────────
+document.getElementById('kmOverlay').addEventListener('click', function(e) {
+  if (e.target === this) window.closeKm();
+});
+document.getElementById('memberOverlay').addEventListener('click', function(e) {
+  if (e.target === this) this.classList.remove('open');
+});
+
+</script>
+
+<script>
+  window.GleanBridge.postMessage({
+    actionId: 'export-pdf',
+    type: 'glean-add-menu',
+    metadata: { label: 'Export as PDF', icon: 'export' }
+  });
+  window.GleanBridge.onMessage('action', function(data) {
+    if (data.actionId === 'export-pdf') window.print();
+  });
+</script>
+
+<!-- ANIMAL PICKER OVERLAY -->
+<div class="animal-picker-overlay hidden" id="animalPickerOverlay">
+  <div class="animal-picker-box">
+    <div class="ap-title">🐾 Pick an animal for <span id="apMemberName">Member</span></div>
+    <div class="ap-grid" id="apGrid"></div>
+    <div class="ap-close" onclick="closeAnimalPicker()">✕ Cancel</div>
+  </div>
+</div>
+
+<script>
+// ── ANIMAL PICKER ──────────────────────────────────────────
+const ALL_ANIMALS = [
+  '🐯','🦊','🐸','🐼','🐱','🐻','🦁','🐨','🐮','🐶',
+  '🐺','🦝','🐭','🐹','🐰','🦋','🐯','🦄','🐧','🦅',
+  '🐬','🦈','🐊','🦖','🐉','🦊','🐔','🦜','🦓','🦒',
+  '🐘','🦏','🦛','🐃','🦬','🐗','🦌','🐿️','🦔','🦦',
+  '🦥','🦘','🦙','🐪','🐫','🦙','🐓','🦃','🕊️','🦢',
+  '🦩','🦚','🦜','🐸','🐊','🐢','🦎','🐍','🦕','🦖',
+  '🏃','🚴','🧗','🏊','🤸','🚵','⚡','🔥','💪','🥷'
+];
+let apTargetIndex = -1;
+
+window.openAnimalPicker = function(idx) {
+  apTargetIndex = idx;
+  // Ensure overlay is in body (re-append to guarantee it's on top)
+  const ov = document.getElementById('animalPickerOverlay');
+  if (ov) document.body.appendChild(ov); // move to end of body → always topmost
+  document.getElementById('apMemberName').textContent = MEMBERS[idx] || `Member ${idx+1}`;
+  const grid = document.getElementById('apGrid');
+  const current = ANIMALS[idx] || '';
+  grid.innerHTML = ALL_ANIMALS.map(e =>
+    `<div class="ap-cell ${e===current?'chosen':''}" onclick="selectAnimal('${e}')" title="${e}">${e}</div>`
+  ).join('');
+  document.getElementById('animalPickerOverlay').classList.remove('hidden');
+  document.getElementById('animalPickerOverlay').style.zIndex = '99999';
+};
+
+window.selectAnimal = async function(emoji) {
+  if (apTargetIndex < 0) return;
+  const idx = apTargetIndex;
+  // Update ANIMALS array immediately (source of truth)
+  ANIMALS[idx] = emoji;
+  localStorage.setItem('trek_animals', JSON.stringify(ANIMALS));
+  // Highlight chosen cell in picker
+  document.querySelectorAll('.ap-cell').forEach(c => {
+    c.classList.toggle('chosen', c.textContent.trim() === emoji);
+  });
+  // Close picker first so renderAll can update member editor button
+  closeAnimalPicker();
+  // Re-render everything: race track + left column + member editor
+  renderAll();
+  // Refresh the member editor button immediately (in case modal still open)
+  const btn = document.getElementById(`apb_${idx}`);
+  if (btn) btn.textContent = emoji;
+  // Save to Firebase so all users see the change
+  if (db) {
+    try { await window._fbSet(window._fbRef(db, 'trek_dlut_50km/animals'), ANIMALS); }
+    catch(e) { console.warn('Firebase animal save failed', e); }
+  }
+};
+
+window.closeAnimalPicker = function() {
+  document.getElementById('animalPickerOverlay').classList.add('hidden');
+  apTargetIndex = -1;
+};
+
+// Close on backdrop click
+document.getElementById('animalPickerOverlay').addEventListener('click', function(e) {
+  if (e.target === this) closeAnimalPicker();
+});
+</script>
+
+</body>
+</html>
